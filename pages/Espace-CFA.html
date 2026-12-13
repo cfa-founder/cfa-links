@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Espace CFA - Collins French Academy</title>
 <link rel="stylesheet" href="../css/cfa-shared-theme.css">
+<link rel="stylesheet" href="../css/cfa-loader.css" data-cfa-loader="css">
+<script src="../js/cfa-loader.js" defer data-cfa-loader="js"></script>
 
-
-  <link rel="stylesheet" href="..css/cfa-loader.css" data-cfa-loader="css">
-  <script src="...js/cfa-loader.js" defer data-cfa-loader="js"></script>
-
+<style>
   /* === ESPACE CFA DASHBOARD ONLY - header uses your homepage CSS === */
   .cfa-dashboard { max-width: 900px; margin: 0 auto; padding: 36px 20px 60px; }
   .cfa-dashboard h1 { font-size: 42px; line-height: 1.1; color: #0F1B4D; }
@@ -34,9 +33,8 @@
 <body>
 
 <header>
-<!-- ===== YOUR EXACT HOMEPAGE HEADER - ONLY ACCOUNT AREA ADAPTED FOR LOGGED-IN ===== -->
 <div class="container nav">
-    <a class="brand" href="index.html#accueil">
+    <a class="brand" href="../index.html#accueil">
       <div class="logo-container">
         <img src="../cfa-logo.png" alt="CFA Logo">
       </div>
@@ -54,26 +52,23 @@
 </button>
 
       <nav>
-        <a href="index.html#accueil">Accueil</a>
-        <a href="index.html#cours">Cours</a>
-        <a href="index.html#ressources">Ressources</a>
-        <a href="pages/apropos.html">À propos</a>
+        <a href="../index.html#accueil">Accueil</a>
+        <a href="../index.html#cours">Cours</a>
+        <a href="../index.html#ressources">Ressources</a>
+        <a href="apropos.html">À propos</a>
       </nav>
       <div class="account-links" id="accountArea">
-        <!-- Logged in: no Connexion here -->
-        <a class="cfa-user-chip" href="espace-cfa.html">Bienvenue, Monami <span>M</span></a>
+        <a class="cfa-user-chip" href="Espace-CFA.html">Bienvenue, Monami <span>M</span></a>
       </div>
       <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">Mode sombre </button>
 
     </div>
   </div>
 
-<!-- CFA MOBILE MENU -->
 <div id="site-mobile-drawer" aria-hidden="true">
 
     <div class="cfa-mobile-header">
         <strong>CFA</strong>
-
         <button
             type="button"
             id="close-drawer-btn"
@@ -83,17 +78,16 @@
     </div>
 
     <nav class="cfa-mobile-nav">
-        <a class="cfa-mobile-link" href="index.html#accueil">Accueil</a>
-        <a class="cfa-mobile-link" href="index.html#cours">Cours</a>
-        <a class="cfa-mobile-link" href="index.html#ressources">Ressources</a>
-        <a class="cfa-mobile-link" href="pages/apropos.html">À propos</a>
+        <a class="cfa-mobile-link" href="../index.html#accueil">Accueil</a>
+        <a class="cfa-mobile-link" href="../index.html#cours">Cours</a>
+        <a class="cfa-mobile-link" href="../index.html#ressources">Ressources</a>
+        <a class="cfa-mobile-link" href="apropos.html">À propos</a>
         <a class="cfa-mobile-login" id="mobileLearnerEntry" href="../index.html" onclick="localStorage.removeItem('cfaUser');">Déconnexion</a>
         <button type="button" id="drawer-theme-toggle" class="cfa-mobile-theme">Mode sombre</button>
     </nav>
 </div>
 </header>
 
-<!-- ===== ESPACE CFA DASHBOARD ===== -->
 <main class="cfa-dashboard">
   <h1>Bienvenue Monami</h1>
   <h2>Où souhaitez-vous aller ?</h2>
@@ -121,195 +115,60 @@
   </div>
 
   <div class="cfa-logout-wrap">
-    <a href="index.html" class="cfa-logout-btn" onclick="localStorage.removeItem('cfaUser');">Déconnexion</a>
+    <a href="../index.html" class="cfa-logout-btn" onclick="localStorage.removeItem('cfaUser');">Déconnexion</a>
   </div>
 </main>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-
-    const trigger =
-        document.getElementById("hamburger-menu-trigger");
-
-    const drawer =
-        document.getElementById("site-mobile-drawer");
-
-    const closeBtn =
-        document.getElementById("close-drawer-btn");
-
-    const drawerTheme =
-        document.getElementById("drawer-theme-toggle");
-
-    const html =
-        document.documentElement;
-
-    console.log("CFA mobile menu initialized:", {
-        trigger: !!trigger,
-        drawer: !!drawer,
-        closeBtn: !!closeBtn
-    });
-
-    if (!trigger || !drawer) {
-        console.error("CFA mobile menu elements missing.");
-        return;
-    }
-
+    const trigger = document.getElementById("hamburger-menu-trigger");
+    const drawer = document.getElementById("site-mobile-drawer");
+    const closeBtn = document.getElementById("close-drawer-btn");
+    const drawerTheme = document.getElementById("drawer-theme-toggle");
+    const html = document.documentElement;
+    if (!trigger || !drawer) { console.error("CFA mobile menu elements missing."); return; }
     function updateThemeButton() {
-
-        const dark =
-            html.getAttribute("data-theme") === "dark";
-
-        if (drawerTheme) {
-
-            drawerTheme.textContent =
-                dark
-                    ? "️ Mode clair"
-                    : "Mode sombre ";
-        }
+        const dark = html.getAttribute("data-theme") === "dark";
+        if (drawerTheme) { drawerTheme.textContent = dark ? "️ Mode clair" : "Mode sombre "; }
     }
-
     function openMenu() {
-
-        console.log("CFA: opening mobile menu");
-
         drawer.classList.add("cfa-open");
-
-        drawer.setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
-        trigger.setAttribute(
-            "aria-expanded",
-            "true"
-        );
-
-        document.body.classList.add(
-            "cfa-drawer-open"
-        );
-
+        drawer.setAttribute("aria-hidden", "false");
+        trigger.setAttribute("aria-expanded", "true");
+        document.body.classList.add("cfa-drawer-open");
         document.body.style.overflow = "hidden";
-
         updateThemeButton();
     }
-
     function closeMenu() {
-
-        console.log("CFA: closing mobile menu");
-
         drawer.classList.remove("cfa-open");
-
-        drawer.setAttribute(
-            "aria-hidden",
-            "true"
-        );
-
-        trigger.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        document.body.classList.remove(
-            "cfa-drawer-open"
-        );
-
+        drawer.setAttribute("aria-hidden", "true");
+        trigger.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("cfa-drawer-open");
         document.body.style.overflow = "";
     }
-
-    trigger.addEventListener(
-        "click",
-        function (event) {
-
-            event.preventDefault();
-            event.stopPropagation();
-
-            if (
-                drawer.classList.contains(
-                    "cfa-open"
-                )
-            ) {
-                closeMenu();
-            } else {
-                openMenu();
-            }
-        },
-        false
-    );
-
+    trigger.addEventListener("click", function (event) {
+        event.preventDefault(); event.stopPropagation();
+        if (drawer.classList.contains("cfa-open")) { closeMenu(); } else { openMenu(); }
+    }, false);
     if (closeBtn) {
-
-        closeBtn.addEventListener(
-            "click",
-            function (event) {
-
-                event.preventDefault();
-                event.stopPropagation();
-
-                closeMenu();
-            },
-            false
-        );
+        closeBtn.addEventListener("click", function (event) {
+            event.preventDefault(); event.stopPropagation(); closeMenu();
+        }, false);
     }
-
     if (drawerTheme) {
-
-        drawerTheme.addEventListener(
-            "click",
-            function () {
-
-                const current =
-                    html.getAttribute(
-                        "data-theme"
-                    ) || "light";
-
-                const next =
-                    current === "dark"
-                        ? "light"
-                        : "dark";
-
-                html.setAttribute(
-                    "data-theme",
-                    next
-                );
-
-                localStorage.setItem(
-                    "cfa_theme",
-                    next
-                );
-
-                const desktopTheme =
-                    document.getElementById(
-                        "themeToggle"
-                    );
-
-                if (desktopTheme) {
-
-                    desktopTheme.textContent =
-                        next === "dark"
-                            ? "Mode clair"
-                            : "Mode sombre";
-                }
-
-                updateThemeButton();
-            },
-            false
-        );
+        drawerTheme.addEventListener("click", function () {
+            const current = html.getAttribute("data-theme") || "light";
+            const next = current === "dark" ? "light" : "dark";
+            html.setAttribute("data-theme", next);
+            localStorage.setItem("cfa_theme", next);
+            const desktopTheme = document.getElementById("themeToggle");
+            if (desktopTheme) { desktopTheme.textContent = next === "dark" ? "Mode clair" : "Mode sombre"; }
+            updateThemeButton();
+        }, false);
     }
-
-    drawer
-        .querySelectorAll(
-            "a.cfa-mobile-link"
-        )
-        .forEach(function (link) {
-
-            link.addEventListener(
-                "click",
-                function () {
-                    closeMenu();
-                }
-            );
-        });
-
+    drawer.querySelectorAll("a.cfa-mobile-link").forEach(function (link) {
+        link.addEventListener("click", function () { closeMenu(); });
+    });
 });
 </script>
 
