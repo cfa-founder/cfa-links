@@ -8,35 +8,15 @@
 <link rel="stylesheet" href="../css/cfa-loader.css" data-cfa-loader="css">
 <script src="../js/cfa-loader.js" defer data-cfa-loader="js"></script>
 
-<style>
-  /* === ESPACE CFA DASHBOARD ONLY - header uses your homepage CSS === */
-  .cfa-dashboard { max-width: 900px; margin: 0 auto; padding: 36px 20px 60px; }
-  .cfa-dashboard h1 { font-size: 42px; line-height: 1.1; color: #0F1B4D; }
-  .cfa-dashboard h2 { font-size: 26px; font-weight: 500; margin: 6px 0 28px; color: #0F1B4D; }
-  .cfa-solid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .cfa-solid-card { border-radius: 16px; padding: 32px 28px; text-decoration: none; color: #fff; display: block; cursor: pointer; min-height: 170px; }
-  .cfa-solid-card h3 { margin: 0 0 12px; font-size: 28px; color: #fff; }
-  .cfa-solid-card p { margin: 0; color: rgba(255,255,255,0.95); line-height: 1.5; font-size: 16px; font-weight: 600; }
-  .cfa-solid-card:hover { opacity: 0.92; transform: translateY(-2px); }
-  .cfa-solid-blue { background: #1E4ED8; }
-  .cfa-solid-navy { background: #0F1B4D; }
-  .cfa-solid-green { background: #0E9F6E; }
-  .cfa-solid-orange { background: #FF6B00; }
-  .cfa-logout-wrap { text-align: center; margin-top: 28px; }
-  .cfa-logout-btn { display: inline-block; background: #0F1B4D; color: #fff; padding: 14px 32px; border-radius: 999px; font-weight: 700; text-decoration: none; }
-  .cfa-logout-btn:hover { background: #1E4ED8; }
-  .cfa-user-chip { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #0F1B4D; }
-  .cfa-user-chip span { width: 36px; height: 36px; border: 2px solid #0F1B4D; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-  /* === FIX HEADER - logo was giant === */
-  header .container.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1200px; margin: 0 auto; padding: 12px 20px; }
-  header .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
-  header .logo-container { width: 52px; height: 52px; flex-shrink: 0; overflow: hidden; }
-  header .logo-container img { width: 100% !important; height: 100% !important; max-width: 52px !important; max-height: 52px !important; object-fit: contain; display: block; }
-  header .nav-right { display: flex; align-items: center; gap: 18px; }
-  header nav { display: flex; gap: 18px; }
+/* === FIX 2 - hide mobile drawer on desktop + un-pill nav === */
+  #site-mobile-drawer { display: none !important; }
+  #site-mobile-drawer.cfa-open { display: block !important; }
+  .cfa-mobile-menu-button { display: none !important; }
+  header nav a, header .nav-right nav a { background: transparent !important; color: #0F1B4D !important; padding: 6px 4px !important; font-weight: 600; }
+  header .cfa-user-chip { background: transparent !important; color: #0F1B4D !important; }
+  header .theme-toggle { background: transparent !important; }
   @media (max-width: 768px) {
-    header nav { display: none; }
-    header .logo-container { width: 44px; height: 44px; }
+    .cfa-mobile-menu-button { display: flex !important; }
   }@media (max-width: 600px) { .cfa-solid-grid { grid-template-columns: 1fr; } .cfa-dashboard h1 { font-size: 32px; } }
 </style>
 </head>
