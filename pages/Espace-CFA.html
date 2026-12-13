@@ -27,7 +27,17 @@
   .cfa-logout-btn:hover { background: #1E4ED8; }
   .cfa-user-chip { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #0F1B4D; }
   .cfa-user-chip span { width: 36px; height: 36px; border: 2px solid #0F1B4D; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-  @media (max-width: 600px) { .cfa-solid-grid { grid-template-columns: 1fr; } .cfa-dashboard h1 { font-size: 32px; } }
+  /* === FIX HEADER - logo was giant === */
+  header .container.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1200px; margin: 0 auto; padding: 12px 20px; }
+  header .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  header .logo-container { width: 52px; height: 52px; flex-shrink: 0; overflow: hidden; }
+  header .logo-container img { width: 100% !important; height: 100% !important; max-width: 52px !important; max-height: 52px !important; object-fit: contain; display: block; }
+  header .nav-right { display: flex; align-items: center; gap: 18px; }
+  header nav { display: flex; gap: 18px; }
+  @media (max-width: 768px) {
+    header nav { display: none; }
+    header .logo-container { width: 44px; height: 44px; }
+  }@media (max-width: 600px) { .cfa-solid-grid { grid-template-columns: 1fr; } .cfa-dashboard h1 { font-size: 32px; } }
 </style>
 </head>
 <body>
