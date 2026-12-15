@@ -5,118 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Espace CFA - Collins French Academy</title>
 <style>
-  .cfa-dashboard { max-width: 900px; margin: 0 auto; padding: 36px 20px 60px; }
-  .cfa-dashboard h1 { font-size: 42px; line-height: 1.1; color: #0F1B4D; }
-  .cfa-dashboard h2 { font-size: 26px; font-weight: 500; margin: 6px 0 28px; color: #0F1B4D; }
-  .cfa-solid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .cfa-solid-card { border-radius: 16px; padding: 32px 28px; text-decoration: none; color: #fff; display: block; cursor: pointer; min-height: 170px; }
-  .cfa-solid-card h3 { margin: 0 0 12px; font-size: 28px; color: #fff; }
-  .cfa-solid-card p { margin: 0; color: rgba(255,255,255,0.95); line-height: 1.5; font-size: 16px; font-weight: 600; }
-  .cfa-solid-card:hover { opacity: 0.92; transform: translateY(-2px); }
-  .cfa-solid-blue { background: #1E4ED8; }
-  .cfa-solid-navy { background: #0F1B4D; }
-  .cfa-solid-green { background: #0E9F6E; }
-  .cfa-solid-orange { background: #FF6B00; }
-  .cfa-logout-wrap { text-align: center; margin-top: 28px; }
-  .cfa-logout-btn { display: inline-block; background: #0F1B4D; color: #fff; padding: 14px 32px; border-radius: 999px; font-weight: 700; text-decoration: none; }
-  .cfa-logout-btn:hover { background: #1E4ED8; }
-  .cfa-user-chip { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #0F1B4D; }
-  .cfa-user-chip span { width: 36px; height: 36px; border: 2px solid #0F1B4D; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-  header .container.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1200px; margin: 0 auto; padding: 12px 20px; }
-  header .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
-  header .logo-container { width: 52px; height: 52px; flex-shrink: 0; overflow: hidden; }
-  header .logo-container img { width: 100% !important; height: 100% !important; max-width: 52px !important; max-height: 52px !important; object-fit: contain; display: block; }
-  header .nav-right { display: flex; align-items: center; gap: 18px; }
-  header nav { display: flex; gap: 18px; }
-  /* === FORCE HOMEPAGE HEADER - beats shared theme + loader === */
-  header .container.nav .nav-right nav a,
-  header .container.nav .nav-right nav a:link,
-  header .container.nav .nav-right nav a:visited,
-  header .container.nav .nav-right nav a:hover,
-  header .container.nav .nav-right nav a:active {
-    background: transparent !important; background-color: transparent !important;
-    color: #0F1B4D !important; border: none !important; border-radius: 0 !important;
-    box-shadow: none !important; padding: 6px 4px !important; font-weight: 600;
-  }
-  header .container.nav .nav-right #accountArea a,
-  header .container.nav .nav-right .cfa-user-chip,
-  header .container.nav .nav-right .theme-toggle {
-    background: transparent !important; background-color: transparent !important;
-    color: #0F1B4D !important; border: none !important; box-shadow: none !important;
-  }
-  #site-mobile-drawer { display: none !important; }
-  #site-mobile-drawer.cfa-open { display: block !important; }
-  .cfa-mobile-menu-button { display: none !important; }
-  @media (max-width: 768px) { header nav { display: none !important; } header .logo-container { width: 44px; height: 44px; } .cfa-mobile-menu-button { display: flex !important; } header .container.nav .nav-right #accountArea, header .container.nav .nav-right .theme-toggle { display: none !important; } }
-  @media (max-width: 600px) { .cfa-solid-grid { grid-template-columns: 1fr; } .cfa-dashboard h1 { font-size: 32px; } }
-<link rel="stylesheet" href="../css/cfa-shared-theme.css">
-<link rel="stylesheet" href="../css/cfa-header.css">
-<link rel="stylesheet" href="../css/cfa-header-base.css">
-<link rel="stylesheet" href="../css/cfa-buttons.css">
-<script src="../js/cfa-current-page.js" defer></script>
-<script src="../js/cfa-swipe-nav.js" defer></script>
-<script src="../js/cfa-scroll-nav.js" defer></script>
-<script src="../js/cfa-nav-dropdown.js" defer></script>
-<script src="../js/cfa-shared-theme.js" defer></script>
-  </head>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:#10203a;background:#f6f9fc;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5eaf2}
+.container{width:min(1160px,92%);margin:auto}
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700}
+.logo-container{width:140px;height:48px;border-radius:8px;overflow:hidden;border:2px solid #174ea6;flex-shrink:0}
+.logo-container img{width:100%;height:100%;object-fit:cover}
+.nav-right{display:flex;align-items:center;gap:16px}
+nav{display:flex;gap:16px;color:#64748b;font-size:14px;font-weight:600}
+nav a:hover{color:#174ea6}
+.theme-toggle{background:#e5eaf2;border:0;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px}
+.cfa-user-chip{display:flex;align-items:center;gap:10px;font-weight:700;color:#10203a}
+.cfa-user-chip span{width:36px;height:36px;border:2px solid #10203a;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cfa-dashboard{max-width:900px;margin:0 auto;padding:36px 20px 60px}
+.cfa-dashboard h1{font-size:42px;line-height:1.1;color:#0F1B4D}
+.cfa-dashboard h2{font-size:26px;font-weight:500;margin:6px 0 28px;color:#0F1B4D}
+.cfa-solid-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cfa-solid-card{border-radius:16px;padding:32px 28px;text-decoration:none;color:#fff;display:block;min-height:170px}
+.cfa-solid-card h3{margin:0 0 12px;font-size:28px;color:#fff}
+.cfa-solid-card p{margin:0;color:rgba(255,255,255,.95);line-height:1.5;font-size:16px;font-weight:600}
+.cfa-solid-blue{background:#1E4ED8}.cfa-solid-navy{background:#0F1B4D}.cfa-solid-green{background:#0E9F6E}.cfa-solid-orange{background:#FF6B00}
+.cfa-logout-wrap{text-align:center;margin-top:28px}
+.cfa-logout-btn{display:inline-block;background:#0F1B4D;color:#fff;padding:14px 32px;border-radius:999px;font-weight:700}
+@media(max-width:850px){nav{display:none}.cfa-solid-grid{grid-template-columns:1fr}.cfa-dashboard h1{font-size:32px}}
+</style>
+</head>
 <body>
 <header>
-  <div class="container nav">
-    <a class="brand" href="../index.html#accueil">
-      <div class="logo-container"><img src="../cfa-logo.png" alt="CFA Logo"></div>
-      <div><span style="font-size: 1.12em; font-weight: bold; text-transform: none !important;">Collins French Academy</span><small></small></div>
-    </a>
-    <div class="nav-right">
-      <button id="hamburger-menu-trigger" class="cfa-mobile-menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav>
-        <a href="../index.html#accueil">Accueil</a>
-        <a href="../index.html#cours">Cours</a>
-        <a href="../index.html#ressources">Ressources</a>
-        <a href="apropos.html">À propos</a>
-      </nav>
-      <div class="account-links" id="accountArea"><a class="cfa-user-chip" href="Espace-CFA.html">Bienvenue, Monami <span>M</span></a></div>
-      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">Mode sombre</button>
-    </div>
-  </div>
-  <div id="site-mobile-drawer" aria-hidden="true">
-    <div class="cfa-mobile-header"><strong>CFA</strong><button type="button" id="close-drawer-btn" aria-label="Fermer le menu">×</button></div>
-    <nav class="cfa-mobile-nav">
-      <a class="cfa-mobile-link" href="../index.html#accueil">Accueil</a>
-      <a class="cfa-mobile-link" href="../index.html#cours">Cours</a>
-      <a class="cfa-mobile-link" href="../index.html#ressources">Ressources</a>
-      <a class="cfa-mobile-link" href="apropos.html">À propos</a>
-      <a class="cfa-mobile-login" href="../index.html" onclick="localStorage.removeItem('cfaUser');">Déconnexion</a>
-      <button type="button" id="drawer-theme-toggle" class="cfa-mobile-theme">Mode sombre</button>
-    </nav>
-  </div>
+<div class="container nav">
+<a class="brand" href="../index.html#accueil">
+<div class="logo-container"><img src="../cfa-logo.png" alt="CFA Logo"></div>
+<span>Collins French Academy</span>
+</a>
+<div class="nav-right">
+<nav>
+<a href="../index.html#accueil">Accueil</a>
+<a href="../index.html#cours">Cours</a>
+<a href="../index.html#ressources">Ressources</a>
+<a href="apropos.html">À propos</a>
+</nav>
+<a class="cfa-user-chip" href="Espace-CFA.html">Bienvenue, Monami <span>M</span></a>
+<button class="theme-toggle" id="themeToggle">🌙</button>
+</div>
+</div>
 </header>
 <main class="cfa-dashboard">
-  <h1>Bienvenue Monami</h1>
-  <h2>Où souhaitez-vous aller ?</h2>
-  <div class="cfa-solid-grid">
-    <a href="espace-etudiant.html" class="cfa-solid-card cfa-solid-blue"><h3>Espace apprenant</h3><p>Suivez vos cours, ressources et progression en temps réel</p></a>
-    <a href="admin.html" class="cfa-solid-card cfa-solid-navy"><h3>Administration</h3><p>Gérez les utilisateurs, paramètres et accès de la plateforme</p></a>
-    <a href="communaute.html" class="cfa-solid-card cfa-solid-green"><h3>Communauté</h3><p>Échangez, entraidez-vous et participez aux discussions</p></a>
-    <a href="suggestions.html" class="cfa-solid-card cfa-solid-orange"><h3>Suggestions</h3><p>Partagez vos idées et suggestions pour améliorer la plateforme</p></a>
-  </div>
-  <div class="cfa-logout-wrap"><a href="../index.html" class="cfa-logout-btn" onclick="localStorage.removeItem('cfaUser');">Déconnexion</a></div>
+<h1>Bienvenue Monami</h1>
+<h2>Où souhaitez-vous aller ?</h2>
+<div class="cfa-solid-grid">
+<a href="espace-etudiant.html" class="cfa-solid-card cfa-solid-blue"><h3>Espace apprenant</h3><p>Suivez vos cours, ressources et progression en temps réel</p></a>
+<a href="admin.html" class="cfa-solid-card cfa-solid-navy"><h3>Administration</h3><p>Gérez les utilisateurs, paramètres et accès de la plateforme</p></a>
+<a href="communaute.html" class="cfa-solid-card cfa-solid-green"><h3>Communauté</h3><p>Échangez, entraidez-vous et participez aux discussions</p></a>
+<a href="suggestions.html" class="cfa-solid-card cfa-solid-orange"><h3>Suggestions</h3><p>Partagez vos idées et suggestions pour améliorer la plateforme</p></a>
+</div>
+<div class="cfa-logout-wrap"><a href="../index.html" class="cfa-logout-btn" onclick="localStorage.removeItem('cfaUser');">Déconnexion</a></div>
 </main>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const trigger = document.getElementById("hamburger-menu-trigger");
-  const drawer = document.getElementById("site-mobile-drawer");
-  const closeBtn = document.getElementById("close-drawer-btn");
-  const drawerTheme = document.getElementById("drawer-theme-toggle");
-  const html = document.documentElement;
-  if (!trigger || !drawer) return;
-  function openMenu(){ drawer.classList.add("cfa-open"); drawer.setAttribute("aria-hidden","false"); trigger.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; }
-  function closeMenu(){ drawer.classList.remove("cfa-open"); drawer.setAttribute("aria-hidden","true"); trigger.setAttribute("aria-expanded","false"); document.body.style.overflow=""; }
-  trigger.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); drawer.classList.contains("cfa-open") ? closeMenu() : openMenu(); });
-  if(closeBtn) closeBtn.addEventListener("click", function(e){ e.preventDefault(); closeMenu(); });
-  if(drawerTheme) drawerTheme.addEventListener("click", function(){ const cur=html.getAttribute("data-theme")||"light"; const next=cur==="dark"?"light":"dark"; html.setAttribute("data-theme",next); localStorage.setItem("cfa_theme",next); });
-  drawer.querySelectorAll("a.cfa-mobile-link").forEach(function(l){ l.addEventListener("click", closeMenu); });
-  const themeToggle = document.getElementById("themeToggle");
-  if(themeToggle) themeToggle.addEventListener("click", function(){ const cur=html.getAttribute("data-theme")||"light"; const next=cur==="dark"?"light":"dark"; html.setAttribute("data-theme",next); localStorage.setItem("cfa_theme",next); themeToggle.textContent = next==="dark" ? "Mode clair" : "Mode sombre"; });
+document.getElementById("themeToggle").addEventListener("click", function(){
+var h = document.documentElement;
+var next = h.getAttribute("data-theme") === "dark" ? "light" : "dark";
+h.setAttribute("data-theme", next);
+document.body.style.background = next === "dark" ? "#0b1320" : "#f6f9fc";
+document.body.style.color = next === "dark" ? "#f1f5f9" : "#10203a";
 });
 </script>
 </body>
