@@ -8,25 +8,18 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;color:#10203a;background:#f6f9fc;line-height:1.6}
 a{text-decoration:none;color:inherit}
-header{position:sticky;top:0;background:#fff;z-index:50}
-.container{width:min(1160px,92%);margin:auto}
-.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:14px;font-weight:700}
+header{background:#fff;position:sticky;top:0;z-index:50}
+.header-inner{width:min(1160px,92%);margin:auto;height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
 .logo-container{width:140px;height:48px;border-radius:8px;overflow:hidden;border:2px solid #174ea6;flex-shrink:0}
 .logo-container img{width:100%;height:100%;object-fit:cover}
-.brand span{font-size:1.12em;font-weight:bold;text-transform:none!important}
-.nav-right{display:flex;align-items:center;gap:16px}
-nav{display:flex;gap:16px;color:#64748b;font-size:14px;font-weight:600}
-nav a:hover{color:#174ea6}
-.theme-toggle{background:#e5eaf2;border:0;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px}
-.cfa-mobile-menu-button{display:none;background:none;border:0;cursor:pointer}
-.cfa-mobile-menu-button span{display:block;width:24px;height:2px;background:#10203a;margin:4px 0}
-/* Logged-in Accueil dropdown - exactly like homepage screenshot */
-.account-links{position:relative}
-.accueil-btn{background:#2B8BF2;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.brand span{font-size:1.12em;font-weight:bold}
+details.account-links{position:relative;list-style:none}
+details.account-links summary{list-style:none;cursor:pointer}
+details.account-links summary::-webkit-details-marker{display:none}
+.accueil-btn{background:#2B8BF2;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
 .accueil-menu{display:none;position:absolute;right:0;top:50px;background:#fff;border-radius:16px;box-shadow:0 12px 35px rgba(0,0,0,.15);width:250px;padding:14px 12px;z-index:100}
-.account-links.open .accueil-menu{display:block}
-.mode-btn{display:flex;align-items:center;gap:10px;background:#2B8BF2;color:#111;width:100%;border:0;padding:12px 14px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:8px}
+details.account-links[open] .accueil-menu{display:block}
 .greet{padding:12px 14px;color:#64748b;font-weight:700;font-size:14px}
 .menu-link{display:block;padding:11px 14px;font-weight:600;color:#0F1B4D;border-radius:8px;font-size:15px}
 .menu-link.red{color:#DC2626}
@@ -40,44 +33,29 @@ nav a:hover{color:#174ea6}
 .cfa-solid-card h3{margin:0 0 12px;font-size:28px;color:#fff}
 .cfa-solid-card p{margin:0;color:rgba(255,255,255,.95);line-height:1.5;font-size:16px;font-weight:600}
 .cfa-solid-blue{background:#1E4ED8}.cfa-solid-navy{background:#0F1B4D}.cfa-solid-green{background:#0E9F6E}.cfa-solid-orange{background:#FF6B00}
-@media(max-width:850px){nav{display:none}.cfa-solid-grid{grid-template-columns:1fr}.cfa-dashboard h1{font-size:32px}}
+@media(max-width:600px){.brand span{font-size:16px}.logo-container{width:110px}.cfa-solid-grid{grid-template-columns:1fr}.cfa-dashboard h1{font-size:32px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="container nav">
-    <a class="brand" href="../index.html#accueil">
-      <div class="logo-container">
-        <img src="../cfa-logo.png" alt="CFA Logo">
-      </div>
-      <div><span style="font-size: 1.12em; font-weight: bold; text-transform: none !important;">Collins French Academy</span><small></small></div>
-    </a>
-    <div class="nav-right">
-<button id="hamburger-menu-trigger" class="cfa-mobile-menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
-  <span></span><span></span><span></span>
-</button>
-      <nav>
-        <a href="../index.html#accueil">Accueil</a>
-        <a href="../index.html#cours">Cours</a>
-        <a href="../index.html#ressources">Ressources</a>
-        <a href="apropos.html">À propos</a>
-      </nav>
-      <div class="account-links" id="accountArea">
-        <button class="accueil-btn" id="accueilBtn">Accueil <span>⌄</span></button>
-        <div class="accueil-menu">
-          <button class="mode-btn" onclick="toggleTheme()">◐ Mode sombre</button>
-          <div class="greet">Bonsoir, MONAMI</div>
-          <a class="menu-link red" href="../index.html#accueil">Accueil</a>
-          <a class="menu-link" href="../index.html#cours">Cours</a>
-          <a class="menu-link" href="../index.html#ressources">Ressources</a>
-          <a class="menu-link" href="apropos.html">À propos</a>
-          <a class="logout-btn" href="../index.html" onclick="localStorage.removeItem('cfaUser');">Déconnexion</a>
-          <a class="menu-link" href="Espace-CFA.html">Espace CFA</a>
-        </div>
-      </div>
-      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">🌙</button>
-    </div>
-  </div>
+<div class="header-inner">
+<a class="brand" href="../index.html#accueil">
+<div class="logo-container"><img src="../cfa-logo.png" alt="CFA Logo"></div>
+<span>Collins French Academy</span>
+</a>
+<details class="account-links">
+<summary class="accueil-btn">Accueil <span>⌄</span></summary>
+<div class="accueil-menu">
+<div class="greet">Bonsoir, MONAMI</div>
+<a class="menu-link red" href="../index.html#accueil">Accueil</a>
+<a class="menu-link" href="../index.html#cours">Cours</a>
+<a class="menu-link" href="../index.html#ressources">Ressources</a>
+<a class="menu-link" href="apropos.html">À propos</a>
+<a class="logout-btn" href="../index.html">Déconnexion</a>
+<a class="menu-link" href="Espace-CFA.html">Espace CFA</a>
+</div>
+</details>
+</div>
 </header>
 <main class="cfa-dashboard">
 <h1>Bienvenue Monami</h1>
@@ -89,20 +67,5 @@ nav a:hover{color:#174ea6}
 <a href="suggestions.html" class="cfa-solid-card cfa-solid-orange"><h3>Suggestions</h3><p>Partagez vos idées et suggestions pour améliorer la plateforme</p></a>
 </div>
 </main>
-<script>
-function toggleTheme(){
-var dark = document.body.style.background === "rgb(11, 19, 32)";
-document.body.style.background = dark ? "#f6f9fc" : "#0b1320";
-document.body.style.color = dark ? "#10203a" : "#f1f5f9";
-}
-document.getElementById("themeToggle").addEventListener("click", toggleTheme);
-document.getElementById("accueilBtn").addEventListener("click", function(e){
-e.stopPropagation();
-document.getElementById("accountArea").classList.toggle("open");
-});
-document.addEventListener("click", function(e){
-if(!document.getElementById("accountArea").contains(e.target)) document.getElementById("accountArea").classList.remove("open");
-});
-</script>
 </body>
 </html>
