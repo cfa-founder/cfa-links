@@ -17,10 +17,14 @@ header{background:#fff;position:sticky;top:0;z-index:50}
 .accueil-wrap{position:relative}
 .accueil-btn{background:#2B8BF2;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .accueil-btn span{font-size:11px}
-.accueil-menu{display:none;position:absolute;right:0;top:48px;background:#fff;border:1px solid #e5eaf2;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);min-width:210px;overflow:hidden;padding:6px}
-.accueil-menu a{display:block;padding:11px 14px;font-weight:600;color:#334155;border-radius:8px}
-.accueil-menu a:hover{background:#f1f5f9;color:#174ea6}
+.accueil-menu{display:none;position:absolute;right:0;top:50px;background:#fff;border-radius:16px;box-shadow:0 12px 35px rgba(0,0,0,.15);width:250px;padding:14px 12px}
 .accueil-wrap.open .accueil-menu{display:block}
+.mode-btn{display:flex;align-items:center;gap:10px;background:#2B8BF2;color:#111;width:100%;border:0;padding:12px 14px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:8px}
+.greet{padding:12px 14px;color:#64748b;font-weight:700;font-size:14px}
+.menu-link{display:block;padding:11px 14px;font-weight:600;color:#0F1B4D;border-radius:8px;font-size:15px}
+.menu-link.red{color:#DC2626}
+.menu-link:hover{background:#f1f5f9}
+.logout-btn{display:block;background:#2B8BF2;color:#111;text-align:left;padding:12px 14px;border-radius:10px;font-weight:700;font-size:15px;margin:8px 0}
 .cfa-dashboard{max-width:900px;margin:0 auto;padding:36px 20px 60px}
 .cfa-dashboard h1{font-size:42px;line-height:1.1;color:#0F1B4D}
 .cfa-dashboard h2{font-size:26px;font-weight:500;margin:6px 0 28px;color:#0F1B4D}
@@ -42,11 +46,14 @@ header{background:#fff;position:sticky;top:0;z-index:50}
 <div class="accueil-wrap" id="accueilWrap">
 <button class="accueil-btn" onclick="document.getElementById('accueilWrap').classList.toggle('open')">Accueil <span>⌄</span></button>
 <div class="accueil-menu">
-<a href="../index.html#accueil">Accueil</a>
-<a href="../index.html#cours">Cours</a>
-<a href="../index.html#ressources">Ressources</a>
-<a href="apropos.html">À propos</a>
-<a href="Espace-CFA.html">Espace CFA</a>
+<button class="mode-btn" onclick="toggleTheme()">🌙 Mode sombre</button>
+<div class="greet">Bonsoir, MONAMI</div>
+<a class="menu-link red" href="../index.html#accueil">Accueil</a>
+<a class="menu-link" href="../index.html#cours">Cours</a>
+<a class="menu-link" href="../index.html#ressources">Ressources</a>
+<a class="menu-link" href="apropos.html">À propos</a>
+<a class="logout-btn" href="../index.html" onclick="localStorage.removeItem('cfaUser');">Déconnexion</a>
+<a class="menu-link" href="Espace-CFA.html">Espace CFA</a>
 </div>
 </div>
 </div>
@@ -62,9 +69,14 @@ header{background:#fff;position:sticky;top:0;z-index:50}
 </div>
 </main>
 <script>
+function toggleTheme(){
+var dark = document.body.style.background === "rgb(11, 19, 32)";
+document.body.style.background = dark ? "#f6f9fc" : "#0b1320";
+document.body.style.color = dark ? "#10203a" : "#f1f5f9";
+}
 document.addEventListener("click", function(e){
-var w = document.getElementById("accueilWrap");
-if(!w.contains(e.target)) w.classList.remove("open");
+var w = document.getElementById('accueilWrap');
+if(!w.contains(e.target)) w.classList.remove('open');
 });
 </script>
 </body>
