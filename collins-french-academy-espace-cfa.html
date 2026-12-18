@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace CFA — Collins French Academy</title>
+
+<style>
+:root {
+    --blue: #174ea6;
+    --blue-dark: #0d2f70;
+    --red: #e63946;
+    --ink: #10203a;
+    --muted: #64748b;
+    --paper: #f6f9fc;
+    --white: #fff;
+    --line: #e5eaf2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+                 BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==============================
+   CFA HOMEPAGE HEADER STRUCTURE
+   ============================== */
+
+.container {
+    width: min(1160px, 92%);
+    margin: auto;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+header .nav {
+    height: 80px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+header .brand {
+    flex: 0 0 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--blue);
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+header .logo-container {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: none;
+    background: transparent;
+    box-shadow: 0 4px 12px rgba(23, 78, 166, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header .logo-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+header .brand > div:last-child {
+    min-width: 0;
+}
+
+header .brand > div:last-child > span {
+    display: block;
+    white-space: nowrap;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #1E5BCC;
+}
+
+header .brand > div:last-child > small {
+    display: block;
+}
+
+header .nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 22px;
+}
+
+/* ==============================
+   ACCUEIL DROPDOWN
+   ============================== */
+
+details.account-links {
+    position: relative;
+    list-style: none;
+    margin: 0;
+}
+
+details.account-links summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+details.account-links summary::-webkit-details-marker {
+    display: none;
+}
+
+.accueil-btn {
+    background: #2B8BF2;
+    color: #fff;
+    border: 0;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .2s ease;
+}
+
+.accueil-btn:hover {
+    background: #174ea6;
+}
+
+.accueil-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.15);
+    width: 250px;
+    padding: 14px 12px;
+    z-index: 1001;
+}
+
+details.account-links[open] .accueil-menu {
+    display: block;
+}
+
+.greet {
+    padding: 12px 14px;
+    color: #64748b;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.menu-link {
+    display: block;
+    padding: 11px 14px;
+    font-weight: 600;
+    color: #0F1B4D;
+    border-radius: 8px;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.menu-link.red {
+    color: #DC2626;
+}
+
+.menu-link:hover {
+    background: #f1f5f9;
+}
+
+.logout-btn {
+    display: block;
+    background: #2B8BF2;
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    margin: 8px 0;
+    text-decoration: none;
+}
+
+.logout-btn:hover {
+    background: #174ea6;
+}
+
+/* ==============================
+   CFA DASHBOARD
+   ============================== */
+
+.cfa-dashboard {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+}
+
+.cfa-dashboard h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    color: #0F1B4D;
+}
+
+.cfa-dashboard h2 {
+    font-size: 26px;
+    font-weight: 500;
+    margin: 6px 0 28px;
+    color: #0F1B4D;
+}
+
+.cfa-solid-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.cfa-solid-card {
+    border-radius: 16px;
+    padding: 32px 28px;
+    color: #fff;
+    display: block;
+    min-height: 170px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cfa-solid-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(15, 35, 70, .15);
+}
+
+.cfa-solid-card h3 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    color: #fff;
+}
+
+.cfa-solid-card p {
+    margin: 0;
+    color: rgba(255,255,255,.95);
+    line-height: 1.5;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cfa-solid-blue {
+    background: #1E4ED8;
+}
+
+.cfa-solid-navy {
+    background: #0F1B4D;
+}
+
+.cfa-solid-green {
+    background: #0E9F6E;
+}
+
+.cfa-solid-orange {
+    background: #FF6B00;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media(max-width: 600px) {
+    header .brand {
+        gap: 9px;
+    }
+
+    header .logo-container {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    header .brand > div:last-child > span {
+        font-size: 16px;
+    }
+
+    .accueil-btn {
+        padding: 10px 13px;
+        font-size: 14px;
+    }
+
+    .cfa-solid-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cfa-dashboard h1 {
+        font-size: 32px;
+    }
+
+    .cfa-dashboard h2 {
+        font-size: 22px;
+    }
+
+    .cfa-solid-card h3 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==============================
+     CFA HEADER
+     ============================== -->
+
+<header>
+    <div class="container nav">
+
+        <a class="brand" href="../index.html#accueil">
+
+            <div class="logo-container">
+                <img src="../cfa-logo.png" alt="CFA Logo">
+            </div>
+
+            <div>
+                <span>Collins French Academy</span>
+                <small></small>
+            </div>
+
+        </a>
+
+        <div class="nav-right">
+
+            <details class="account-links">
+
+                <summary class="accueil-btn">
+                    Accueil <span>⌄</span>
+                </summary>
+
+                <div class="accueil-menu">
+
+                    <div class="greet">
+                        Bonsoir, MONAMI
+                    </div>
+
+                    <a class="menu-link red"
+                       href="../index.html#accueil">
+                        Accueil
+                    </a>
+
+                    <a class="menu-link"
+                       href="../index.html#cours">
+                        Cours
+                    </a>
+
+                    <a class="menu-link"
+                       href="../index.html#ressources">
+                        Ressources
+                    </a>
+
+                    <a class="menu-link"
+                       href="apropos.html">
+                        À propos
+                    </a>
+
+                    <a class="logout-btn"
+                       href="../index.html">
+                        Déconnexion
+                    </a>
+
+                    <a class="menu-link"
+                       href="Espace-CFA.html">
+                        Espace CFA
+                    </a>
+
+                </div>
+
+            </details>
+
+        </div>
+
+    </div>
+</header>
+
+<!-- ==============================
+     CFA DASHBOARD
+     ============================== -->
+
+<main class="cfa-dashboard">
+
+    <h1>Bienvenue Monami</h1>
+
+    <h2>Où souhaitez-vous aller ?</h2>
+
+    <div class="cfa-solid-grid">
+
+        <a href="espace-etudiant.html"
+           class="cfa-solid-card cfa-solid-blue">
+
+            <h3>Espace apprenant</h3>
+
+            <p>
+                Suivez vos cours, ressources et progression en temps réel
+            </p>
+
+        </a>
+
+        <a href="admin.html"
+           class="cfa-solid-card cfa-solid-navy">
+
+            <h3>Administration</h3>
+
+            <p>
+                Gérez les utilisateurs, paramètres et accès de la plateforme
+            </p>
+
+        </a>
+
+        <a href="communaute.html"
+           class="cfa-solid-card cfa-solid-green">
+
+            <h3>Communauté</h3>
+
+            <p>
+                Échangez, entraidez-vous et participez aux discussions
+            </p>
+
+        </a>
+
+        <a href="suggestions.html"
+           class="cfa-solid-card cfa-solid-orange">
+
+            <h3>Suggestions</h3>
+
+            <p>
+                Partagez vos idées et suggestions pour améliorer la plateforme
+            </p>
+
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
